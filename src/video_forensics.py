@@ -86,7 +86,13 @@ def markdown_report(report: dict) -> str:
     """Render a readable report while keeping metadata inside a safe code fence."""
     facts = report["file"]
     metadata_json = json.dumps(report["ffprobe"], indent=2)
-    fence = "`" * max(3, max((len(part) for part in metadata_json.split("`")), default=0) + 1)
+    marker = chr(96)
+    longest_run = 0
+    current_run = 0
+    for character in metadata_json:
+        current_run = current_run + 1 if character == marker else 0
+        longest_run = max(longest_run, current_run)
+    fence = marker * max(3, longest_run + 1)
     lines = [
         "# Initial Review Report", "",
         "## File facts", "",
