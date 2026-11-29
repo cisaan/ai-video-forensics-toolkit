@@ -103,7 +103,7 @@ def markdown_report(report: dict) -> str:
         "", "## Metadata collection", "", f"{fence}json",
         metadata_json, fence, "",
     ])
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -145,7 +145,7 @@ def main() -> None:
     base = args.file.stem + "_report"
     json_path = args.output_dir / f"{base}.json"
     markdown_path = args.output_dir / f"{base}.md"
-    json_path.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    json_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     markdown_path.write_text(markdown_report(report), encoding="utf-8")
     print(f"Created: {json_path}")
     print(f"Created: {markdown_path}")
