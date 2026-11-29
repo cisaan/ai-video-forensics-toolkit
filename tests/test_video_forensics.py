@@ -60,7 +60,7 @@ class VideoForensicsTests(unittest.TestCase):
         rendered = video_forensics.markdown_report(report)
         self.assertIn(r"\[click\]", rendered)
         self.assertIn("````json", rendered)
-        self.assertIn("```\n# injected heading", rendered)
+        self.assertIn("\\n# injected heading", rendered)
 
 
 if __name__ == "__main__":
