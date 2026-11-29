@@ -58,7 +58,7 @@ class VideoForensicsTests(unittest.TestCase):
             "ffprobe": {"text": "```\n# injected heading"},
         }
         rendered = video_forensics.markdown_report(report)
-        self.assertNotIn("](https://example.invalid)", rendered)
+        self.assertIn(r"\\[click\\]", rendered)
         self.assertIn("````json", rendered)
         self.assertIn("```\n# injected heading", rendered)
 
