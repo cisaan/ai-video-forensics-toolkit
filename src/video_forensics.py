@@ -78,11 +78,9 @@ def collect_ffprobe(path: Path) -> dict:
 
 def _markdown_escape(value: str) -> str:
     """Escape untrusted filenames before placing them in Markdown text."""
-    value = "".join(char for char in value if char >= " " and char != "\x7f")
-    for character in "\\\\`*_{}[]<>!|":
-        value = value.replace(character, "\\\\" + character)
-    return value
-
+    value = "".join(char for char in value if char >= " " and char != "\\x7f")
+    special = "`*_{}[]<>!|"
+    return "".join((chr(92) + char) if char in special else char for char in value)
 
 def markdown_report(report: dict) -> str:
     """Render a readable report while keeping metadata inside a safe code fence."""
