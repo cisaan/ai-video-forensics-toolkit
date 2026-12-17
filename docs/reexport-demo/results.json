@@ -1,0 +1,27 @@
+{
+  "toolkit_commit": "32f762bfeb5fe7bdb7c4ef2733ec775441732849",
+  "ffprobe": "7.1.6-0+deb13u1",
+  "files": [
+    {
+      "file": "01-original.mp4",
+      "sha256": "70b10c4b286fb701fb34e8065510151a335eef55579d0bcbb738d850e0036034",
+      "bytes": 69702,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "file": "02-reexport.mp4",
+      "sha256": "bde3f4a45ae8fd5e408073ace9870783186b725966628162e406aaaba877033f",
+      "bytes": 44191,
+      "width": 240,
+      "height": 180
+    },
+    {
+      "file": "03-byte-copy.mp4",
+      "sha256": "70b10c4b286fb701fb34e8065510151a335eef55579d0bcbb738d850e0036034",
+      "bytes": 69702,
+      "width": 320,
+      "height": 240
+    }
+  ]
+}
