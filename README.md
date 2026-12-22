@@ -57,6 +57,10 @@ Verification returns exit code 0 when all hashes match, 1 when a file differs, a
 
 See [the run-manifest threat model](docs/run-manifest-threat-model.md) for privacy guidance and limitations. Do not commit prompts, credentials, private inputs, generated videos, model weights or cloud URLs. A hash match supports integrity checking; it does not prove file origin, authorship, authenticity or legal admissibility. A prompt hash may still be guessable if the prompt is short or predictable.
 
+## Controlled re-export and AI detector evaluation
+
+See [the extended experiment](docs/reexport-demo/extended-experiment.md) for measured byte and decoded-frame comparisons, including a remux that changes the hash without changing decoded-frame records. A separate standard-library evaluator calculates paired error rates from supplied, labelled detector scores. It does not perform AI detection itself.
+
 ## Tests
 
 The project uses Python's standard library; no external package installation is needed.
